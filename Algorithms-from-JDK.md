@@ -37,7 +37,7 @@ private static <T>
         reverse(list);
     }
 
-### for randomaccess lists
+### for randomaccess lists, ?????
 private static <T> void rotate1(List<T> list, int distance) {
         int size = list.size();
         if (size == 0)
@@ -60,3 +60,5 @@ private static <T> void rotate1(List<T> list, int distance) {
             } while (i != cycleStart);
         }
     }
+
+
