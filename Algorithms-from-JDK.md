@@ -1,7 +1,6 @@
 # Binary Search for List
 
-private static <T>
-    int indexedBinarySearch(List<? extends Comparable<? super T>> list, T key) {
+private static <T> int indexedBinarySearch(List<? extends Comparable<? super T>> list, T key) {
         int low = 0;
         int high = list.size()-1;
 
@@ -97,10 +96,21 @@ private static <T> void rotate1(List<T> list, int distance) {
         l.set(i, l.set(j, l.get(i)));
     }
 
+## fill a list
+//This method runs in linear time.
+ public static <T> void fill(List<? super T> list, T obj) {
+        int size = list.size();
 
-
-
-
-.0
+        if (size < FILL_THRESHOLD || list instanceof RandomAccess) {
+            for (int i=0; i<size; i++)
+                list.set(i, obj);
+        } else {
+            ListIterator<? super T> itr = list.listIterator();
+            for (int i=0; i<size; i++) {
+                itr.next();
+                itr.set(obj);
+            }
+        }
+    }
 
 
