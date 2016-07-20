@@ -150,6 +150,10 @@ This method runs in linear time.
     }
 ### deepToString
 是print nestedList的一个类型。这里用dfs解决nested list，同时用hashSet 来解决dup sublist的问题。
+
+类似的还有 deepHashCode, deepEquals, 
+其实在deep copy object 时， 我们也需要用这个思路来解决： 如果遇到instance variable是object， DFS。
+
 _D&C的思路_： 在dfs里面，base case先return， 然后设定res初值，在每一个分支（maybe dfs）修改res，最后返回res。
 
     public static String deepToString(Object[] a) {
