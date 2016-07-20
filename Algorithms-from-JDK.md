@@ -1,6 +1,6 @@
 # Binary Search for List
 
-private static <T> int indexedBinarySearch(List<? extends Comparable<? super T>> list, T key) {
+    private static <T> int indexedBinarySearch(List<? extends Comparable<? super T>> list, T key) {
         int low = 0;
         int high = list.size()-1;
 
@@ -37,7 +37,7 @@ private static <T> int indexedBinarySearch(List<? extends Comparable<? super T>>
     }
 
 ### for randomaccess lists, ?????
-private static <T> void rotate1(List<T> list, int distance) {
+    private static <T> void rotate1(List<T> list, int distance) {
         int size = list.size();
         if (size == 0)
             return;
@@ -59,7 +59,7 @@ private static <T> void rotate1(List<T> list, int distance) {
             } while (i != cycleStart);
         }
     }
-# shuffle
+# Shuffle
 
     @SuppressWarnings({"rawtypes", "unchecked"})
     public static void shuffle(List<?> list, Random rnd) {
@@ -86,7 +86,7 @@ private static <T> void rotate1(List<T> list, int distance) {
         }
     }
 
-# swap, 
+## Swap 
     @SuppressWarnings({"rawtypes", "unchecked"})
     public static void swap(List<?> list, int i, int j) {
         // instead of using a raw type here, it's possible to capture
@@ -96,7 +96,7 @@ private static <T> void rotate1(List<T> list, int distance) {
         l.set(i, l.set(j, l.get(i)));
     }
 
-## fill a list
+## Fill a list
 //This method runs in linear time.
  public static <T> void fill(List<? super T> list, T obj) {
         int size = list.size();
