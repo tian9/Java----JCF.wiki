@@ -1,19 +1,30 @@
 # Things from Java 8
-## 1. default method:
+## lambda 
+### forEach
+in ArrayList<E> class
+expectedModCount == modCount, 可以检测在forEach过程中list本身有没有被修改。
+    @Override
+    public void forEach(Consumer<? super E> action) {
+        Objects.requireNonNull(action);
+        final int expectedModCount = modCount;
+        @SuppressWarnings("unchecked")
+        final E[] elementData = (E[]) this.elementData;
+        final int size = this.size;
+        for (int i=0; modCount == expectedModCount && i < size; i++) {
+            action.accept(elementData[i]);
+        }
+        if (modCount != expectedModCount) {
+            throw new ConcurrentModificationException();
+        }
+    }
+
+## 2. default method:
 
 ### e.g., Iterator Interface: 
-/**
-     * Performs the given action for each remaining element until all elements
+    /** * Performs the given action for each remaining element until all elements
      * have been processed or the action throws an exception.  Actions are
      * performed in the order of iteration, if that order is specified.
      * Exceptions thrown by the action are relayed to the caller.
-     *
-     * @implSpec
-     * <p>The default implementation behaves as if:
-     * <pre>{@code
-     *     while (hasNext())
-     *         action.accept(next());
-     * }</pre>
      *
      * @param action The action to be performed for each element
      * @throws NullPointerException if the specified action is null
