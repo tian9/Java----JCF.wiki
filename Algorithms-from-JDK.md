@@ -37,6 +37,7 @@
     }
 
 ### for randomaccess lists, ?????
+
     private static <T> void rotate1(List<T> list, int distance) {
         int size = list.size();
         if (size == 0)
@@ -87,6 +88,7 @@
     }
 
 ## Swap 
+
     @SuppressWarnings({"rawtypes", "unchecked"})
     public static void swap(List<?> list, int i, int j) {
         // instead of using a raw type here, it's possible to capture
@@ -97,8 +99,9 @@
     }
 
 ## Fill a list
-//This method runs in linear time.
- public static <T> void fill(List<? super T> list, T obj) {
+This method runs in linear time.
+
+     public static <T> void fill(List<? super T> list, T obj) {
         int size = list.size();
 
         if (size < FILL_THRESHOLD || list instanceof RandomAccess) {
@@ -147,7 +150,7 @@
     }
 ### deepToString
 是print nestedList的一个类型。这里用dfs解决nested list，同时用hashSet 来解决dup sublist的问题。
-D&C的思路： 在dfs里面，base case先return， 然后设定res初值，在每一个分支（maybe dfs）修改res，最后返回res。
+_D&C的思路_： 在dfs里面，base case先return， 然后设定res初值，在每一个分支（maybe dfs）修改res，最后返回res。
 
     public static String deepToString(Object[] a) {
         if (a == null)
