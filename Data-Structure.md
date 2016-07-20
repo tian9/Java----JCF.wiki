@@ -1,10 +1,37 @@
+##Iterator
+任意需要iterator的数据结构，都要自己实现一个内部 class 实现 Iterator 接口, 
+
+    _private class Itr implements Iterator<E> { //to-do}_
+
+数据结构class 将返回这个内部Iterator的一个instance。
+
+    public Iterator<E> iterator() {
+        return new Itr();
+    }
+
 ##ArrayList, 
 
 默认扩容是，增加两倍容量--》 三倍。
 
     int newCapacity = oldCapacity + (oldCapacity >> 1);
 
-Welcome to the Java----JCF wiki!
+ArrayList 删除元素， boolean remove(Object) 和 E remove(int index) 复杂度是 O（n）的
+
+    public E remove(int index) {
+        rangeCheck(index);
+
+        modCount++;
+        E oldValue = elementData(index);
+
+        int numMoved = size - index - 1;
+        if (numMoved > 0)
+            System.arraycopy(elementData, index+1, elementData, index,
+                             numMoved);
+        elementData[--size] = null; // clear to let GC do its work
+
+        return oldValue;
+    }
+
 
 ## random access
 
