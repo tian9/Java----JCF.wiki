@@ -2,8 +2,9 @@
 ## lambda 
 ### forEach
 in ArrayList<E> class
-expectedModCount == modCount, 可以检测在forEach过程中list本身有没有被修改。
-    @Override
+expectedModCount == modCount, 可以检测在forEach过程中list本身有没有被修改。否则ConcurrentModificationException
+
+
     public void forEach(Consumer<? super E> action) {
         Objects.requireNonNull(action);
         final int expectedModCount = modCount;
