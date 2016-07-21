@@ -19,6 +19,25 @@
         **return -(low + 1);**  // key not found
     }
 
+
+# Sort
+### Dual-Pivot Quicksort : The algorithm
+ offers O(n log(n)) performance on many data sets that cause other quicksorts to degrade to quadratic performance, and is typically faster than traditional (one-pivot) Quicksort implementations.
+
+        1. For small arrays (length < 17), use the Insertion sort algorithm.
+        2. Choose two pivot elements P1 and P2. We can get, for example, the first element a[left] as P1 and the last element a[right] as P2.
+        3. P1 must be less than P2, otherwise they are swapped. So, there are the following parts:
+          .  part I with indices from left+1 to L–1 with elements, which are less than P1,
+          .  part II with indices from L to K–1 with elements, which are greater or equal to P1 and less or equal to P2,
+          .  part III with indices from G+1 to right–1 with elements greater than P2,
+          .  part IV contains the rest of the elements to be examined with indices from K to G.
+       4. The next element a[K] from the part IV is compared with two pivots P1 and P2, and placed to the corresponding part I, II, or III.
+       5. The pointers L, K, and G are changed in the corresponding directions.
+       6. The steps 4 - 5 are repeated while K ≤ G.
+       7. The pivot element P1 is swapped with the last element from part I, the pivot element P2 is swapped with the first element from part III.
+       8. The steps 1 - 7 are repeated recursively for every part I, part II, and part III.
+
+
 # Rotation
 ### 3-step reverse.
     private static void rotate2(List<?> list, int distance) {
@@ -224,3 +243,9 @@ _D&C的思路_： 在dfs里面，base case先return， 然后设定res初值，�
         buf.append(']');
         dejaVu.remove(a);
     }
+
+
+### Arrays.ParallelSort(T[] a)
+_mergeSort, needs O(n) space_
+The sorting algorithm is a parallel sort-merge that breaks the array into sub-arrays that are themselves sorted and then merged. When the sub-array length reaches a minimum granularity, the sub-array is sorted using the appropriate Arrays.sort method. If the length of the specified array is less than the minimum granularity, then it is sorted using the appropriate Arrays.sort method. The algorithm requires a working space no greater than the size of the original array. The ForkJoin common pool is used to execute any parallel tasks.
+
